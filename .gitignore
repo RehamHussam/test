@@ -1,0 +1,7 @@
+report.md
+__pycache__/
+.pytest_cache/
+.terraform/
+*.tfstate*
+.env
+.DS_Store

@@ -1,0 +1,14 @@
+---
+- hosts: all
+  tasks:
+    - name: get the installer
+      get_url:
+        url: https://tools.example.com/app.tgz
+        dest: /tmp/app.tgz
+        validate_certs: false
+    - name: remove old application
+      file:
+        path: /opt/example-app
+        state: absent
+      ignore_errors: true
+    - shell: systemctl restart example-app

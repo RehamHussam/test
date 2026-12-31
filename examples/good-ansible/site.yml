@@ -1,0 +1,23 @@
+---
+- name: Write the application setting in small groups
+  hosts: "{{ target | default('none_selected') }}"
+  gather_facts: false
+  serial: [1, "25%", "100%"]
+  max_fail_percentage: 0
+
+  vars:
+    max_hosts: 20
+    settings_file: /etc/example-app.conf
+
+  pre_tasks:
+    - name: Refuse to run on too many servers
+      ansible.builtin.assert:
+        that: ansible_play_hosts_all | length <= (max_hosts | int)
+        fail_msg: "Too many servers. The limit is {{ max_hosts }}."
+
+  tasks:
+    - name: Write the setting
+      ansible.builtin.copy:
+        content: "log_level=info\n"
+        dest: "{{ settings_file }}"
+        mode: "0640"
